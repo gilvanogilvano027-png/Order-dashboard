@@ -1,0 +1,160 @@
+/* ============================================================
+   OrderFlow — Animations & Transitions
+   ============================================================ */
+
+/* ─── Keyframes ──────────────────────────────────────────── */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+@keyframes slideDown {
+    from { opacity: 0; transform: translateY(-16px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideRight {
+    from { opacity: 0; transform: translateX(-20px); }
+    to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes loginIn {
+    from { opacity: 0; transform: translateY(32px) scale(0.97); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes countUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0.5; }
+}
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+@keyframes shimmer {
+    0%   { background-position: -200% 0; }
+    100% { background-position:  200% 0; }
+}
+@keyframes dotPulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50%       { transform: scale(1.4); opacity: 0.7; }
+}
+@keyframes glowLine {
+    0%, 100% { box-shadow: 0 0 6px var(--accent); }
+    50%       { box-shadow: 0 0 16px var(--accent), 0 0 30px var(--accent); }
+}
+
+/* ─── Page Entry Animations ──────────────────────────────── */
+.page-body {
+    animation: slideUp 0.4s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+/* Stats cards staggered entry */
+.stat-card:nth-child(1) { animation: slideUp 0.45s 0.05s cubic-bezier(0.4,0,0.2,1) both; }
+.stat-card:nth-child(2) { animation: slideUp 0.45s 0.10s cubic-bezier(0.4,0,0.2,1) both; }
+.stat-card:nth-child(3) { animation: slideUp 0.45s 0.15s cubic-bezier(0.4,0,0.2,1) both; }
+.stat-card:nth-child(4) { animation: slideUp 0.45s 0.20s cubic-bezier(0.4,0,0.2,1) both; }
+.stat-card:nth-child(5) { animation: slideUp 0.45s 0.25s cubic-bezier(0.4,0,0.2,1) both; }
+
+/* Panel entry */
+.panel {
+    animation: slideUp 0.5s 0.2s cubic-bezier(0.4,0,0.2,1) both;
+}
+
+/* Table rows stagger */
+tbody tr:nth-child(1)  { animation: slideRight 0.35s 0.05s ease both; }
+tbody tr:nth-child(2)  { animation: slideRight 0.35s 0.08s ease both; }
+tbody tr:nth-child(3)  { animation: slideRight 0.35s 0.11s ease both; }
+tbody tr:nth-child(4)  { animation: slideRight 0.35s 0.14s ease both; }
+tbody tr:nth-child(5)  { animation: slideRight 0.35s 0.17s ease both; }
+tbody tr:nth-child(6)  { animation: slideRight 0.35s 0.20s ease both; }
+tbody tr:nth-child(7)  { animation: slideRight 0.35s 0.23s ease both; }
+tbody tr:nth-child(8)  { animation: slideRight 0.35s 0.26s ease both; }
+tbody tr:nth-child(9)  { animation: slideRight 0.35s 0.29s ease both; }
+tbody tr:nth-child(10) { animation: slideRight 0.35s 0.32s ease both; }
+
+/* Nav items stagger */
+.nav-item:nth-child(1) { animation: slideRight 0.4s 0.05s ease both; }
+.nav-item:nth-child(2) { animation: slideRight 0.4s 0.10s ease both; }
+.nav-item:nth-child(3) { animation: slideRight 0.4s 0.15s ease both; }
+.nav-item:nth-child(4) { animation: slideRight 0.4s 0.20s ease both; }
+.nav-item:nth-child(5) { animation: slideRight 0.4s 0.25s ease both; }
+
+/* Timeline */
+.timeline-item:nth-child(1) { animation: slideUp 0.35s 0.1s ease both; }
+.timeline-item:nth-child(2) { animation: slideUp 0.35s 0.2s ease both; }
+.timeline-item:nth-child(3) { animation: slideUp 0.35s 0.3s ease both; }
+.timeline-item:nth-child(4) { animation: slideUp 0.35s 0.4s ease both; }
+.timeline-item:nth-child(5) { animation: slideUp 0.35s 0.5s ease both; }
+
+/* Chart boxes */
+.chart-box:nth-child(1) { animation: slideUp 0.5s 0.1s ease both; }
+.chart-box:nth-child(2) { animation: slideUp 0.5s 0.2s ease both; }
+.chart-box:nth-child(3) { animation: slideUp 0.5s 0.3s ease both; }
+.chart-box:nth-child(4) { animation: slideUp 0.5s 0.4s ease both; }
+
+/* ─── Micro-interactions ─────────────────────────────────── */
+
+/* Active nav dot pulse */
+.nav-item.active::after {
+    content: '';
+    position: absolute;
+    right: 12px; top: 50%;
+    transform: translateY(-50%);
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    animation: dotPulse 2s infinite;
+}
+
+/* Timeline active dot glow */
+.timeline-dot.active {
+    animation: dotPulse 1.5s infinite, glowLine 2s infinite;
+}
+
+/* Stat value count-up effect */
+.stat-value {
+    animation: countUp 0.6s 0.3s cubic-bezier(0.4,0,0.2,1) both;
+}
+
+/* Bar fill animation (triggered via JS) */
+.bar-fill {
+    width: 0%;
+    /* width set by JS on load */
+}
+
+/* ─── Loading Skeleton ───────────────────────────────────── */
+.skeleton {
+    background: linear-gradient(90deg, var(--surface) 25%, var(--surface2) 50%, var(--surface) 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+    border-radius: 6px;
+}
+
+/* ─── Transitions ────────────────────────────────────────── */
+.sidebar, .nav-item, .stat-card, .btn, .form-control,
+.panel, .badge, tbody tr, .page-btn { transition-timing-function: cubic-bezier(0.4,0,0.2,1); }
+
+/* ─── Spinner ────────────────────────────────────────────── */
+.spinner {
+    width: 20px; height: 20px;
+    border: 2px solid var(--border2);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+    display: inline-block;
+}
+
+/* ─── Page transition overlay (optional enhancement) ────── */
+.page-transition {
+    position: fixed;
+    inset: 0;
+    background: var(--accent);
+    z-index: 9999;
+    transform: scaleX(0);
+    transform-origin: left;
+    pointer-events: none;
+}
